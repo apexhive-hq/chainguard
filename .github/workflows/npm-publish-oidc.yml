@@ -1,0 +1,38 @@
+name: Publish to npm (OIDC Trusted Publishing)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.5.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.20.0
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Build
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts['build:prod'] ? 0 : 1)"; then
+            pnpm run build:prod
+          fi
+      - name: Test
+        run: pnpm test
+      - name: Publish via npm OIDC Trusted Publishing
+        run: npm publish --access public --provenance

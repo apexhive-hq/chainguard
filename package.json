@@ -1,0 +1,54 @@
+{
+  "name": "@apexhive.hq/chainguard",
+  "version": "1.0.0",
+  "description": "Read-only Base / EVM contract and vault security sentinel with multi-RPC failover, BigInt log parsing, anti-replay state, and HMAC webhook alerts (MIT).",
+  "license": "MIT",
+  "author": "ApexHive Labs <apexhive.hq@proton.me>",
+  "homepage": "https://github.com/apexhive-hq/chainguard",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apexhive-hq/chainguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/apexhive-hq/chainguard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "chainguard": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p cloudflare-worker/tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json && tsc -p cloudflare-worker/tsconfig.json",
+    "build:prod": "tsc -p tsconfig.json && tsc -p cloudflare-worker/tsconfig.json",
+    "test:unit": "pnpm run build:prod && node --test tests/unit.test.mjs",
+    "test:e2e": "pnpm run build:prod && node --test tests/e2e.test.mjs",
+    "test": "pnpm run build:prod && node --test tests/unit.test.mjs tests/e2e.test.mjs cloudflare-worker/tests/worker.test.mjs",
+    "test:worker": "pnpm run build:prod && node --test cloudflare-worker/tests/worker.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "^5.8.2"
+  }
+}

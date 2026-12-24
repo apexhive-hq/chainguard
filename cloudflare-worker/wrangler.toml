@@ -1,0 +1,38 @@
+name = "chainguard-worker"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cron runs handleScheduled about once a minute.
+# While any REPLACE_WITH_YOUR_* placeholder remains, or WEBHOOK_HMAC_SECRET is unset,
+# the cron fails closed: it does not call RPC and does not send webhooks.
+# After you replace the placeholders with real values and set the secret, the cron
+# performs a read-only eth_getLogs scan for OwnershipTransferred, Upgraded,
+# RoleGranted, AdminChanged, and threshold USDC Transfer events, records
+# anti-replay ids and the last processed block in the REPLAY_LOCK Durable Object,
+# and POSTs HMAC-SHA256 webhooks. It never stores private keys or sends transactions.
+
+[vars]
+PRODUCT_ID = "chainguard"
+CHAIN_ID = "8453"
+BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+BASE_RPC_URLS = "https://mainnet.base.org,https://base.drpc.org,https://base-rpc.publicnode.com,https://1rpc.io/base"
+WATCH_ADDRESSES = "REPLACE_WITH_YOUR_WATCH_ADDRESSES"
+USDC_TRANSFER_THRESHOLD_ATOMIC = "REPLACE_WITH_YOUR_USDC_THRESHOLD_ATOMIC"
+WEBHOOK_URL = "REPLACE_WITH_YOUR_WEBHOOK_URL"
+MIN_CONFIRMATIONS = "2"
+ALLOWED_ORIGINS = ""
+
+# Configure secrets via Wrangler (never commit secrets here):
+# wrangler secret put WEBHOOK_HMAC_SECRET
+
+[triggers]
+crons = ["* * * * *"]
+
+[[durable_objects.bindings]]
+name = "REPLAY_LOCK"
+class_name = "ReplayLockDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ReplayLockDO"]

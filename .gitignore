@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-dryrun/
+.wrangler/
+.wrangler-state/
+.dev.vars
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.tgz
+.DS_Store
+Thumbs.db
+coverage/

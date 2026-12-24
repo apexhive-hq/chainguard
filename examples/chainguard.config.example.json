@@ -1,0 +1,20 @@
+{
+  "chainId": "8453",
+  "rpcUrls": [
+    "https://mainnet.base.org",
+    "https://base.drpc.org",
+    "https://base-rpc.publicnode.com",
+    "https://1rpc.io/base"
+  ],
+  "addresses": [
+    "0x0000000000000000000000000000000000000001"
+  ],
+  "usdc": {
+    "contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "thresholdAtomic": "10000000000"
+  },
+  "minConfirmations": "2",
+  "webhookUrl": null,
+  "statePath": "chainguard-state.sqlite",
+  "pollIntervalMs": 12000
+}

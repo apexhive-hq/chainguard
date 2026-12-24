@@ -1,0 +1,23 @@
+{
+  "name": "chainguard-cloudflare-worker",
+  "version": "1.0.0",
+  "description": "Self-hosted Cloudflare Worker template for the chainguard read-only Base / EVM sentinel (MIT).",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "pnpm run build && node --test tests/*.test.mjs"
+  },
+  "author": "ApexHive Labs",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250501.0",
+    "@types/node": "24.19.2",
+    "typescript": "^5.8.2",
+    "wrangler": "4.125.0"
+  }
+}
